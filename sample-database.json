@@ -1,0 +1,242 @@
+{
+  "profile": {
+    "name": "RAJA S K",
+    "title": "BE CSE Student | Web Developer | Java Developer",
+    "bio": "Passionate Computer Science student focused on building modern web applications and practical software solutions.",
+    "about": "I am a Computer Science and Engineering student passionate about web development, Java programming, and building practical software applications. Focused on writing clean code, solving algorithmic problems, and developing user-centric web applications.",
+    "profileImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+    "email": "rajask.dev@gmail.com",
+    "phone": "+91 98765 43210",
+    "location": "Tamil Nadu, India",
+    "careerObjective": "To leverage my technical skills in web development and software engineering to contribute to impactful tech projects while continuously expanding my knowledge in modern full-stack frameworks.",
+    "resumeUrl": "https://example.com/resume-raja-sk.pdf"
+  },
+  "skills": {
+    "skill_1": {
+      "name": "Java",
+      "category": "Programming",
+      "percentage": 80,
+      "icon": "fab fa-java",
+      "displayOrder": 1
+    },
+    "skill_2": {
+      "name": "JavaScript",
+      "category": "Programming",
+      "percentage": 85,
+      "icon": "fab fa-js",
+      "displayOrder": 2
+    },
+    "skill_3": {
+      "name": "Python",
+      "category": "Programming",
+      "percentage": 75,
+      "icon": "fab fa-python",
+      "displayOrder": 3
+    },
+    "skill_4": {
+      "name": "HTML5",
+      "category": "Web Development",
+      "percentage": 90,
+      "icon": "fab fa-html5",
+      "displayOrder": 4
+    },
+    "skill_5": {
+      "name": "CSS3",
+      "category": "Web Development",
+      "percentage": 85,
+      "icon": "fab fa-css3-alt",
+      "displayOrder": 5
+    },
+    "skill_6": {
+      "name": "Tailwind CSS",
+      "category": "Web Development",
+      "percentage": 80,
+      "icon": "fas fa-wind",
+      "displayOrder": 6
+    },
+    "skill_7": {
+      "name": "Bootstrap",
+      "category": "Web Development",
+      "percentage": 75,
+      "icon": "fab fa-bootstrap",
+      "displayOrder": 7
+    },
+    "skill_8": {
+      "name": "React.js",
+      "category": "Web Development",
+      "percentage": 70,
+      "icon": "fab fa-react",
+      "displayOrder": 8
+    },
+    "skill_9": {
+      "name": "MySQL",
+      "category": "Database",
+      "percentage": 80,
+      "icon": "fas fa-database",
+      "displayOrder": 9
+    },
+    "skill_10": {
+      "name": "Firebase Realtime Database",
+      "category": "Database",
+      "percentage": 85,
+      "icon": "fas fa-fire",
+      "displayOrder": 10
+    },
+    "skill_11": {
+      "name": "Git & GitHub",
+      "category": "Tools",
+      "percentage": 85,
+      "icon": "fab fa-github",
+      "displayOrder": 11
+    },
+    "skill_12": {
+      "name": "VS Code",
+      "category": "Tools",
+      "percentage": 90,
+      "icon": "fas fa-code",
+      "displayOrder": 12
+    }
+  },
+  "projects": {
+    "project_1": {
+      "title": "Personal Expense Analyzer",
+      "description": "A comprehensive personal finance application built to track income, expenses, and monthly budget analytics with interactive reporting.",
+      "category": "Java",
+      "technologies": "Java, MySQL, JDBC, Swing",
+      "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop",
+      "githubUrl": "https://github.com/rajask/personal-expense-analyzer",
+      "liveDemoUrl": "https://example.com/demo/expense-analyzer",
+      "status": "Active",
+      "featured": true,
+      "createdAt": 1740000000000
+    },
+    "project_2": {
+      "title": "Fake Credit Card Detection",
+      "description": "Machine learning model designed to detect fraudulent credit card transactions in real-time with high precision and low false positives.",
+      "category": "Python",
+      "technologies": "Python, Scikit-Learn, Pandas, Flask",
+      "imageUrl": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=800&auto=format&fit=crop",
+      "githubUrl": "https://github.com/rajask/fake-credit-card-detection",
+      "liveDemoUrl": "https://example.com/demo/cc-detection",
+      "status": "Active",
+      "featured": true,
+      "createdAt": 1740100000000
+    },
+    "project_3": {
+      "title": "Automatic High Beam Controller",
+      "description": "IoT embedded project that automatically dims vehicle high beam headlights when oncoming traffic is detected to prevent glare accidents.",
+      "category": "Other",
+      "technologies": "Arduino, LDR Sensors, C++, Relay Module",
+      "imageUrl": "https://images.unsplash.com/photo-1508974239320-0a029497e820?q=80&w=800&auto=format&fit=crop",
+      "githubUrl": "https://github.com/rajask/automatic-high-beam-controller",
+      "liveDemoUrl": "https://example.com/demo/high-beam",
+      "status": "Active",
+      "featured": false,
+      "createdAt": 1740200000000
+    },
+    "project_4": {
+      "title": "AnimeWorld",
+      "description": "An interactive web platform for anime enthusiasts featuring trending anime series, search filtering, user reviews, and watchlist creation.",
+      "category": "Web",
+      "technologies": "HTML5, CSS3, JavaScript, Jikan API",
+      "imageUrl": "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop",
+      "githubUrl": "https://github.com/rajask/animeworld",
+      "liveDemoUrl": "https://example.com/demo/animeworld",
+      "status": "Active",
+      "featured": true,
+      "createdAt": 1740300000000
+    },
+    "project_5": {
+      "title": "Portfolio Website with Admin Panel",
+      "description": "A dynamic portfolio website and custom admin dashboard built with Firebase Realtime Database and Firebase Authentication.",
+      "category": "Web",
+      "technologies": "HTML5, Tailwind CSS, JavaScript, Firebase",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+      "githubUrl": "https://github.com/rajask/portfolio-website",
+      "liveDemoUrl": "https://example.com/demo/portfolio",
+      "status": "Active",
+      "featured": true,
+      "createdAt": 1740400000000
+    }
+  },
+  "certificates": {
+    "cert_1": {
+      "title": "Java Programming Certificate",
+      "organization": "XYZ Learning Portal",
+      "issueDate": "2026-01-15",
+      "imageUrl": "https://images.unsplash.com/photo-1523289333742-be1143f6b766?q=80&w=800&auto=format&fit=crop",
+      "credentialUrl": "https://example.com/certificates/java-2026",
+      "description": "Mastered Core Java concepts, Object-Oriented Programming, Multithreading, and Data Structures."
+    },
+    "cert_2": {
+      "title": "Full Stack Web Development",
+      "organization": "Coursera / Meta",
+      "issueDate": "2025-08-20",
+      "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
+      "credentialUrl": "https://example.com/certificates/web-dev-2025",
+      "description": "Completed intensive coursework on HTML5, CSS3, JavaScript ES6+, responsive design, and Web APIs."
+    }
+  },
+  "education": {
+    "edu_1": {
+      "degree": "BE Computer Science and Engineering",
+      "institution": "MP. Nachimuthu M. Jaganathan Engineering College",
+      "startYear": "2023",
+      "endYear": "2027",
+      "cgpa": "8.5 CGPA",
+      "description": "Focusing on Data Structures, Object-Oriented Programming, Database Management Systems, and Web Technologies."
+    },
+    "edu_2": {
+      "degree": "Higher Secondary Certificate (HSC)",
+      "institution": "State Board High School",
+      "startYear": "2021",
+      "endYear": "2023",
+      "cgpa": "90%",
+      "description": "Specialized in Computer Science, Mathematics, Physics, and Chemistry."
+    }
+  },
+  "experience": {
+    "exp_1": {
+      "company": "Techvolt Software",
+      "role": "Frontend / Python Intern",
+      "type": "Internship",
+      "startDate": "2024-06-01",
+      "endDate": "2024-07-31",
+      "description": "Developed interactive frontend components using HTML/CSS/JavaScript and wrote automation scripts in Python.",
+      "companyUrl": "https://example.com/techvolt",
+      "certificateUrl": "https://example.com/certificates/techvolt-internship"
+    },
+    "exp_2": {
+      "company": "Thiranex",
+      "role": "Full Stack Web Development Intern",
+      "type": "Virtual Internship",
+      "startDate": "2024-08-01",
+      "endDate": "2024-09-30",
+      "description": "Collaborated virtually to build responsive web applications, integrate database endpoints, and optimize code performance.",
+      "companyUrl": "https://example.com/thiranex",
+      "certificateUrl": "https://example.com/certificates/thiranex-internship"
+    }
+  },
+  "socialLinks": {
+    "github": "https://github.com/rajask",
+    "linkedin": "https://linkedin.com/in/rajask",
+    "instagram": "https://instagram.com/rajask_dev",
+    "email": "mailto:rajask.dev@gmail.com",
+    "other": "https://twitter.com/rajask_dev"
+  },
+  "settings": {
+    "siteTitle": "RAJA S K - Personal Portfolio",
+    "allowContactForm": true
+  },
+  "contactMessages": {
+    "msg_1": {
+      "name": "Sample Recruiter",
+      "email": "recruiter@techcompany.com",
+      "phone": "+91 91234 56789",
+      "subject": "Internship Opportunity Inquiry",
+      "message": "Hi Raja, we reviewed your portfolio and were impressed by your Java & Web projects. We would like to discuss an internship role with our engineering team.",
+      "date": "2026-08-10T14:30:00.000Z",
+      "read": false
+    }
+  }
+}

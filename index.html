@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Portfolio of RAJA S K - BE Computer Science and Engineering Student, Web Developer, and Java Developer.">
+  <meta name="keywords" content="RAJA S K, Portfolio, Computer Science, Web Developer, Java Developer, BE CSE, Projects, Skills">
+  <title>RAJA S K | CSE Student & Web Developer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center font-outfit font-extrabold text-slate-950 text-xl shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform">
+            SK
+          </div>
+          <div class="flex flex-col">
+            <span class="font-outfit text-lg font-bold text-white tracking-wide group-hover:text-cyan-400 transition-colors">RAJA S K</span>
+            <span class="text-xs text-slate-400 font-mono">BE CSE Student</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+          <a href="index.html" class="text-cyan-400 font-semibold transition-colors">Home</a>
+          <a href="about.html" class="text-slate-300 hover:text-cyan-400 transition-colors">About</a>
+          <a href="skills.html" class="text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
+          <a href="projects.html" class="text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
+          <a href="certificates.html" class="text-slate-300 hover:text-cyan-400 transition-colors">Certificates</a>
+          <a href="#experienceSection" class="text-slate-300 hover:text-cyan-400 transition-colors">Experience</a>
+          <a href="contact.html" class="text-slate-300 hover:text-cyan-400 transition-colors">Contact</a>
+        </div>
+
+        <!-- Action Right Buttons -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button id="themeToggleBtn" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-300 hover:text-cyan-400 transition-all">
+            <i class="fas fa-sun text-amber-300"></i>
+          </button>
+
+          <a href="#" class="download-resume-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] hover:scale-105 transition-all flex items-center">
+            <i class="fas fa-download mr-2"></i> Resume
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="flex md:hidden items-center space-x-3">
+          <button id="themeToggleBtnMobile" aria-label="Toggle Theme" class="p-2 rounded-lg bg-slate-800 text-slate-300">
+            <i class="fas fa-sun text-amber-300"></i>
+          </button>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileNavMenu" class="hidden md:hidden border-b border-slate-800 bg-slate-950/95 backdrop-blur-xl px-6 py-6 space-y-4">
+      <a href="index.html" class="block text-cyan-400 font-semibold py-1">Home</a>
+      <a href="about.html" class="block text-slate-300 hover:text-cyan-400 py-1">About</a>
+      <a href="skills.html" class="block text-slate-300 hover:text-cyan-400 py-1">Skills</a>
+      <a href="projects.html" class="block text-slate-300 hover:text-cyan-400 py-1">Projects</a>
+      <a href="certificates.html" class="block text-slate-300 hover:text-cyan-400 py-1">Certificates</a>
+      <a href="contact.html" class="block text-slate-300 hover:text-cyan-400 py-1">Contact</a>
+      <a href="#" class="download-resume-btn block text-center py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold">
+        <i class="fas fa-download mr-2"></i> Download Resume
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 right-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Text Info -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>Welcome to My Digital Workspace</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-none">
+            Hi, I'm <span id="heroName" class="text-gradient">RAJA S K</span>
+          </h1>
+
+          <p id="heroTitle" class="text-xl sm:text-2xl font-semibold text-slate-300 font-outfit">
+            BE CSE Student | Web Developer | Java Developer
+          </p>
+
+          <p id="heroBio" class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Passionate Computer Science student focused on building modern web applications and practical software solutions.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="projects.html" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-base shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:shadow-[0_0_35px_rgba(0,240,255,0.7)] hover:-translate-y-0.5 transition-all">
+              <i class="fas fa-code-branch mr-2"></i> View My Projects
+            </a>
+
+            <a href="#" class="download-resume-btn px-7 py-3.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-cyan-400 hover:border-cyan-500/50 font-bold text-base transition-all">
+              <i class="fas fa-file-download mr-2"></i> Download Resume
+            </a>
+
+            <a href="contact.html" class="px-7 py-3.5 rounded-xl bg-purple-600/20 border border-purple-500/30 text-purple-300 hover:bg-purple-600 hover:text-white font-bold text-base transition-all">
+              <i class="fas fa-envelope mr-2"></i> Contact Me
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex items-center justify-center lg:justify-start space-x-5 pt-6 text-slate-400">
+            <a href="#" class="social-github w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-linkedin w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-instagram w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-email w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg hover:text-cyan-400 hover:border-cyan-500/40 hover:-translate-y-1 transition-all">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Image Avatar -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-3xl blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 animate-pulse-glow"></div>
+            <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-96 lg:h-96 rounded-3xl overflow-hidden glass-card p-3 border border-slate-700/60">
+              <img 
+                id="heroImg" 
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" 
+                alt="RAJA S K Profile Image" 
+                class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SUMMARY SECTION -->
+  <section class="py-20 bg-slate-950/50 border-y border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">About Me</h2>
+        <div class="w-20 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm rounded-2xl overflow-hidden glass-card p-2 border border-slate-800">
+            <img id="aboutImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" alt="RAJA S K" class="w-full h-80 object-cover rounded-xl" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <h3 id="aboutName" class="text-2xl font-bold text-white">RAJA S K</h3>
+          <p id="aboutDegree" class="text-cyan-400 font-semibold">BE Computer Science & Engineering Student</p>
+          <p id="aboutBio" class="text-slate-300 leading-relaxed">
+            I am a Computer Science and Engineering student passionate about web development, Java programming and building practical software applications.
+          </p>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-3">
+            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Career Objective</h4>
+            <p id="aboutObjective" class="text-slate-300 text-sm leading-relaxed">
+              To leverage technical skills in web development and software engineering to contribute to impactful tech projects while expanding knowledge in modern full-stack development.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex items-center space-x-3 text-slate-300">
+              <i class="fas fa-university text-cyan-400"></i>
+              <span class="text-sm">MP. Nachimuthu M. Jaganathan Engineering College</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-300">
+              <i class="fas fa-calendar-alt text-purple-400"></i>
+              <span class="text-sm">Batch: 2023 - 2027</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-300">
+              <i class="fas fa-envelope text-cyan-400"></i>
+              <span id="aboutEmail" class="text-sm">rajask.dev@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-300">
+              <i class="fas fa-map-marker-alt text-purple-400"></i>
+              <span id="aboutLocation" class="text-sm">Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS HIGHLIGHT SECTION -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Technical Skills</h2>
+          <p class="text-slate-400">Core competencies in programming languages, web technologies, and database systems.</p>
+        </div>
+
+        <!-- Filter category buttons -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+          <button data-category="All" class="skill-filter-btn px-4 py-2 text-xs rounded-xl bg-cyan-500 text-slate-950 font-bold transition-all">All</button>
+          <button data-category="Programming" class="skill-filter-btn px-4 py-2 text-xs rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold transition-all">Programming</button>
+          <button data-category="Web Development" class="skill-filter-btn px-4 py-2 text-xs rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold transition-all">Web Dev</button>
+          <button data-category="Database" class="skill-filter-btn px-4 py-2 text-xs rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold transition-all">Database</button>
+          <button data-category="Tools" class="skill-filter-btn px-4 py-2 text-xs rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold transition-all">Tools</button>
+        </div>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div id="skillsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic JS Insertion -->
+        <div class="skeleton h-32 rounded-2xl"></div>
+        <div class="skeleton h-32 rounded-2xl"></div>
+        <div class="skeleton h-32 rounded-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS SECTION -->
+  <section class="py-20 bg-slate-950/50 border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Featured Projects</h2>
+          <p class="text-slate-400">Key software projects showcasing practical development skills.</p>
+        </div>
+        <a href="projects.html" class="mt-4 md:mt-0 inline-flex items-center text-cyan-400 font-bold text-sm hover:underline">
+          View All Projects <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="featuredProjectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="skeleton h-80 rounded-2xl"></div>
+        <div class="skeleton h-80 rounded-2xl"></div>
+        <div class="skeleton h-80 rounded-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION SECTION -->
+  <section id="experienceSection" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Experience -->
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <i class="fas fa-briefcase text-lg"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Internships & Experience</h3>
+          </div>
+          <div id="experienceContainer" class="space-y-6">
+            <div class="skeleton h-36 rounded-2xl"></div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+              <i class="fas fa-graduation-cap text-lg"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Education History</h3>
+          </div>
+          <div id="educationContainer" class="space-y-6">
+            <div class="skeleton h-36 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES SECTION -->
+  <section class="py-20 bg-slate-950/50 border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-12">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Certifications</h2>
+          <p class="text-slate-400">Verified credentials and professional learning milestones.</p>
+        </div>
+        <a href="certificates.html" class="text-cyan-400 font-bold text-sm hover:underline">
+          View All <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+      </div>
+
+      <div id="certificatesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="skeleton h-64 rounded-2xl"></div>
+        <div class="skeleton h-64 rounded-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contactSection" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Get In Touch</h2>
+        <p class="text-slate-400">Interested in working together or hiring for an internship/placement role? Send me a message!</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto glass-card p-8 sm:p-10 rounded-3xl border border-slate-800">
+        <form id="contactForm" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-2">Your Name *</label>
+              <input type="text" id="contactName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-2">Your Email *</label>
+              <input type="email" id="contactEmail" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-2">Phone Number</label>
+              <input type="text" id="contactPhone" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-2">Subject</label>
+              <input type="text" id="contactSubject" placeholder="Internship Opportunity" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-2">Message *</label>
+            <textarea id="contactMessage" rows="5" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
+          </div>
+
+          <button type="submit" id="contactSubmitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-base shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:shadow-[0_0_35px_rgba(0,240,255,0.7)] transition-all flex items-center justify-center">
+            <i class="fas fa-paper-plane mr-2"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-slate-800 bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center font-bold text-slate-950 text-sm">
+            SK
+          </div>
+          <span class="text-slate-400 text-sm">© 2026 RAJA S K. All Rights Reserved.</span>
+        </div>
+
+        <div class="flex items-center space-x-6 text-slate-400 text-lg">
+          <a href="#" class="social-github hover:text-cyan-400 transition-colors"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-linkedin hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-instagram hover:text-cyan-400 transition-colors"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-email hover:text-cyan-400 transition-colors"><i class="fas fa-envelope"></i></a>
+          <a href="login.html" class="text-xs font-semibold text-slate-500 hover:text-cyan-400 ml-4"><i class="fas fa-lock mr-1"></i> Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
+  <script type="module" src="js/projects.js"></script>
+  <script type="module" src="js/skills.js"></script>
+  <script type="module" src="js/certificates.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

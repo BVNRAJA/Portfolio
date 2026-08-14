@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | RAJA S K Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased">
+
+  <!-- TOP BAR -->
+  <header class="glass-nav sticky top-0 z-30 h-16 flex items-center justify-between px-4 sm:px-8 border-b border-slate-800">
+    <div class="flex items-center space-x-3">
+      <button id="toggleAdminSidebar" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-300">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center font-bold text-slate-950 text-sm">
+        SK
+      </div>
+      <span class="font-outfit font-extrabold text-white text-base hidden sm:inline">RAJA S K Portfolio Admin</span>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <a href="index.html" target="_blank" class="text-xs font-bold text-cyan-400 hover:underline flex items-center">
+        <i class="fas fa-globe mr-1"></i> Public Site
+      </a>
+      <div class="text-xs text-slate-400 hidden sm:block">
+        Logged as: <span id="adminEmailDisplay" class="text-white font-medium">Admin</span>
+      </div>
+      <button id="adminLogoutBtn" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold transition-all flex items-center">
+        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-grow flex overflow-hidden">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="adminSidebar" class="w-64 bg-slate-900/90 border-r border-slate-800 flex-shrink-0 flex flex-col justify-between p-4 hidden lg:flex">
+      <div class="space-y-1">
+        <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Navigation</div>
+
+        <a href="#" data-tab="dashboard" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500 text-sm font-semibold transition-all">
+          <i class="fas fa-chart-pie w-5"></i> <span>Dashboard</span>
+        </a>
+        <a href="#" data-tab="profile" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-user-circle w-5"></i> <span>Profile</span>
+        </a>
+        <a href="#" data-tab="projects" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-folder-open w-5"></i> <span>Projects</span>
+        </a>
+        <a href="#" data-tab="skills" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-code w-5"></i> <span>Skills</span>
+        </a>
+        <a href="#" data-tab="certificates" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-award w-5"></i> <span>Certificates</span>
+        </a>
+        <a href="#" data-tab="education" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-graduation-cap w-5"></i> <span>Education</span>
+        </a>
+        <a href="#" data-tab="experience" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-briefcase w-5"></i> <span>Experience</span>
+        </a>
+        <a href="#" data-tab="social" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-share-alt w-5"></i> <span>Social Links</span>
+        </a>
+        <a href="#" data-tab="resume" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-file-pdf w-5"></i> <span>Resume URL</span>
+        </a>
+        <a href="#" data-tab="messages" class="admin-tab-link flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 text-sm font-semibold transition-all">
+          <i class="fas fa-envelope-open-text w-5"></i> <span>Messages</span>
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800">
+        <div class="px-3 py-2 text-xs font-semibold text-slate-500">Firebase Realtime DB</div>
+        <div class="text-xs text-slate-400 px-3">Status: <span class="text-emerald-400 font-bold">Connected</span></div>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <main class="flex-grow p-4 sm:p-8 overflow-y-auto">
+      
+      <!-- TAB 1: DASHBOARD METRICS -->
+      <section id="tab-dashboard" class="admin-tab-content space-y-8">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-1">Portfolio Dashboard Overview</h2>
+          <p class="text-slate-400 text-sm">System summary and quick action metrics.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl"><i class="fas fa-folder-open"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Total Projects</span>
+              <span id="metricProjects" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl"><i class="fas fa-code"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Total Skills</span>
+              <span id="metricSkills" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl"><i class="fas fa-award"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Certificates</span>
+              <span id="metricCertificates" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Education Records</span>
+              <span id="metricEducation" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl"><i class="fas fa-briefcase"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Experience Records</span>
+              <span id="metricExperience" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-xl"><i class="fas fa-envelope-open-text"></i></div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block uppercase">Contact Messages</span>
+              <span id="metricMessages" class="text-2xl font-extrabold text-white">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROFILE MANAGEMENT -->
+      <section id="tab-profile" class="admin-tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-1">Profile Management</h2>
+          <p class="text-slate-400 text-sm">Update your personal details, bio, and image URL saved in Firebase node <code>profile</code>.</p>
+        </div>
+
+        <form id="profileAdminForm" class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6 max-w-4xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Full Name</label>
+              <input type="text" id="profName" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Professional Title</label>
+              <input type="text" id="profTitle" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Short Hero Introduction</label>
+            <input type="text" id="profBio" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Detailed Biography (About Me)</label>
+            <textarea id="profAbout" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"></textarea>
+          </div>
+
+          <!-- Profile Image URL with preview -->
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Profile Image URL</label>
+            <input type="url" id="profImage" data-preview="profileImagePreviewBox" required placeholder="https://example.com/profile.jpg" class="image-url-input w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500 mb-3" />
+            <div id="profileImagePreviewBox" class="img-preview-box border border-slate-800 flex items-center justify-center p-4">
+              <span class="text-xs text-slate-500">Image Preview Window</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Email Address</label>
+              <input type="email" id="profEmail" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Phone</label>
+              <input type="text" id="profPhone" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Location</label>
+              <input type="text" id="profLocation" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Career Objective</label>
+            <textarea id="profObjective" rows="3" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"></textarea>
+          </div>
+
+          <div class="flex items-center space-x-4 pt-4 border-t border-slate-800">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all">Save Profile Changes</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: PROJECTS CRUD -->
+      <section id="tab-projects" class="admin-tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1">Projects Management</h2>
+            <p class="text-slate-400 text-sm">Manage showcase projects with full Create, Read, Update, Delete features.</p>
+          </div>
+          <button id="openAddProjectBtn" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add New Project
+          </button>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+          <input type="text" id="adminProjectSearch" placeholder="Search projects by title or category..." class="w-full max-w-sm px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Project</th>
+                <th class="px-6 py-4">Category</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4">Featured</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: SKILLS CRUD -->
+      <section id="tab-skills" class="admin-tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1">Skills Management</h2>
+            <p class="text-slate-400 text-sm">Add, edit, or remove technical skills and proficiency percentages.</p>
+          </div>
+          <button id="openAddSkillBtn" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Skill
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Skill Name</th>
+                <th class="px-6 py-4">Category</th>
+                <th class="px-6 py-4">Proficiency</th>
+                <th class="px-6 py-4">Order</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="skillsTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: CERTIFICATES CRUD -->
+      <section id="tab-certificates" class="admin-tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1">Certificates Management</h2>
+            <p class="text-slate-400 text-sm">Manage certifications, external credential URLs, and image links.</p>
+          </div>
+          <button id="openAddCertBtn" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Certificate
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Certificate Name</th>
+                <th class="px-6 py-4">Issue Date</th>
+                <th class="px-6 py-4">Credential Link</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="certificatesTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: EDUCATION CRUD -->
+      <section id="tab-education" class="admin-tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1">Education Timeline Management</h2>
+            <p class="text-slate-400 text-sm">Manage degree records, school information, and GPA markers.</p>
+          </div>
+          <button id="openAddEduBtn" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Education
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Degree / Level</th>
+                <th class="px-6 py-4">Years</th>
+                <th class="px-6 py-4">Grade / CGPA</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="educationTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: EXPERIENCE CRUD -->
+      <section id="tab-experience" class="admin-tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1">Experience & Internships Management</h2>
+            <p class="text-slate-400 text-sm">Manage internship roles, tenure dates, and company URLs.</p>
+          </div>
+          <button id="openAddExpBtn" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Experience
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Role & Company</th>
+                <th class="px-6 py-4">Tenure</th>
+                <th class="px-6 py-4">Company Link</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="experienceTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 8: SOCIAL LINKS -->
+      <section id="tab-social" class="admin-tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-1">Social Links Management</h2>
+          <p class="text-slate-400 text-sm">Update social media profile URLs saved in node <code>socialLinks</code>.</p>
+        </div>
+
+        <form id="socialAdminForm" class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-5 max-w-2xl">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">GitHub Profile URL</label>
+            <input type="url" id="socialGithub" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">LinkedIn Profile URL</label>
+            <input type="url" id="socialLinkedin" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Instagram Profile URL</label>
+            <input type="url" id="socialInstagram" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Primary Email Address</label>
+            <input type="text" id="socialEmail" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Other Link (Twitter / Portfolio)</label>
+            <input type="url" id="socialOther" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all">Save Social Links</button>
+        </form>
+      </section>
+
+      <!-- TAB 9: RESUME URL -->
+      <section id="tab-resume" class="admin-tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-1">Resume Link Management</h2>
+          <p class="text-slate-400 text-sm">Store external resume link (e.g. Google Drive, GitHub releases, or direct PDF link).</p>
+        </div>
+
+        <form id="resumeAdminForm" class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-5 max-w-2xl">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Direct External Resume URL</label>
+            <input type="url" id="resumeUrlInput" required placeholder="https://example.com/resume-raja-sk.pdf" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all">Update Resume URL</button>
+        </form>
+      </section>
+
+      <!-- TAB 10: CONTACT MESSAGES -->
+      <section id="tab-messages" class="admin-tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-1">Contact Messages Inbox</h2>
+          <p class="text-slate-400 text-sm">Inbound messages sent by recruiters and public visitors stored in <code>contactMessages</code>.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="px-6 py-4">Sender</th>
+                <th class="px-6 py-4">Subject</th>
+                <th class="px-6 py-4">Date Received</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTableBody">
+              <!-- Dynamic JS Insertion -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- 1. PROJECT MODAL -->
+  <div id="projectModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-2xl glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <h3 id="projectModalTitle" class="text-xl font-bold text-white">Add / Edit Project</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <form id="projectFormModalInner" class="space-y-4">
+        <input type="hidden" id="projEditId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Project Title *</label>
+          <input type="text" id="projFormTitle" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Category *</label>
+            <select id="projFormCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm">
+              <option value="Java">Java</option>
+              <option value="Web">Web</option>
+              <option value="Python">Python</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Status</label>
+            <select id="projFormStatus" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm">
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Technologies (comma separated)</label>
+          <input type="text" id="projFormTech" placeholder="Java, MySQL, JDBC" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Image URL *</label>
+          <input type="url" id="projFormImage" data-preview="projModalImagePreviewBox" required placeholder="https://example.com/project.jpg" class="image-url-input w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm mb-2" />
+          <div id="projModalImagePreviewBox" class="img-preview-box border border-slate-800 flex items-center justify-center p-3 h-32">
+            <span class="text-xs text-slate-500">Image Preview Window</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">GitHub URL</label>
+            <input type="url" id="projFormGithub" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Live Demo URL</label>
+            <input type="url" id="projFormDemo" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Description</label>
+          <textarea id="projFormDesc" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center space-x-2 pt-2">
+          <input type="checkbox" id="projFormFeatured" class="w-4 h-4 rounded text-cyan-500 bg-slate-900 border-slate-800" />
+          <label for="projFormFeatured" class="text-sm font-semibold text-slate-300">Feature this project on Home page</label>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+          <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. SKILL MODAL -->
+  <div id="skillModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-md glass-card p-6 rounded-3xl border border-slate-800">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <h3 id="skillModalTitle" class="text-xl font-bold text-white">Add / Edit Skill</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <form id="skillFormModalInner" class="space-y-4">
+        <input type="hidden" id="skillEditId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Skill Name *</label>
+          <input type="text" id="skillNameInput" required placeholder="Java" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Category</label>
+          <select id="skillCategorySelect" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm">
+            <option value="Programming">Programming</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Database">Database</option>
+            <option value="Tools">Tools</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Proficiency Percentage (0-100)</label>
+          <input type="number" id="skillPercentInput" min="0" max="100" required value="80" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">FontAwesome Icon Class</label>
+          <input type="text" id="skillIconInput" placeholder="fab fa-java" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Display Order</label>
+          <input type="number" id="skillOrderInput" value="1" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+          <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold">Save Skill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. CERTIFICATE MODAL -->
+  <div id="certificateModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-lg glass-card p-6 rounded-3xl border border-slate-800">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <h3 id="certificateModalTitle" class="text-xl font-bold text-white">Add / Edit Certificate</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <form id="certFormModalInner" class="space-y-4">
+        <input type="hidden" id="certEditId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Certificate Title *</label>
+          <input type="text" id="certTitleInput" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Organization</label>
+            <input type="text" id="certOrgInput" placeholder="XYZ Portal" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Issue Date</label>
+            <input type="text" id="certDateInput" placeholder="2026-01-15" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Certificate Image URL *</label>
+          <input type="url" id="certImageInput" data-preview="certModalPreviewBox" required placeholder="https://example.com/cert.jpg" class="image-url-input w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm mb-2" />
+          <div id="certModalPreviewBox" class="img-preview-box border border-slate-800 flex items-center justify-center p-3 h-32">
+            <span class="text-xs text-slate-500">Image Preview Window</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Credential Link URL</label>
+          <input type="url" id="certUrlInput" placeholder="https://example.com/credential" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Description</label>
+          <textarea id="certDescInput" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+          <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. EDUCATION MODAL -->
+  <div id="educationModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-md glass-card p-6 rounded-3xl border border-slate-800">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <h3 id="educationModalTitle" class="text-xl font-bold text-white">Add / Edit Education</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <form id="eduFormModalInner" class="space-y-4">
+        <input type="hidden" id="eduEditId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Degree / Level *</label>
+          <input type="text" id="eduDegreeInput" required placeholder="BE Computer Science & Engineering" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Institution *</label>
+          <input type="text" id="eduInstInput" required placeholder="MP. Nachimuthu M. Jaganathan Engineering College" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Start Year</label>
+            <input type="text" id="eduStartInput" placeholder="2023" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">End Year</label>
+            <input type="text" id="eduEndInput" placeholder="2027" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">CGPA / Percentage</label>
+          <input type="text" id="eduCgpaInput" placeholder="8.5 CGPA" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Description</label>
+          <textarea id="eduDescInput" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+          <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold">Save Education</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. EXPERIENCE MODAL -->
+  <div id="experienceModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-lg glass-card p-6 rounded-3xl border border-slate-800">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <h3 id="experienceModalTitle" class="text-xl font-bold text-white">Add / Edit Experience</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <form id="expFormModalInner" class="space-y-4">
+        <input type="hidden" id="expEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Company *</label>
+            <input type="text" id="expCompanyInput" required placeholder="Techvolt Software" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Role *</label>
+            <input type="text" id="expRoleInput" required placeholder="Frontend Developer Intern" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Role Type</label>
+          <select id="expTypeInput" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm">
+            <option value="Internship">Internship</option>
+            <option value="Virtual Internship">Virtual Internship</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Freelance">Freelance</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Start Date</label>
+            <input type="text" id="expStartInput" placeholder="2024-06-01" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">End Date</label>
+            <input type="text" id="expEndInput" placeholder="2024-07-31" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Company Website URL</label>
+            <input type="url" id="expCompUrlInput" placeholder="https://company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Certificate URL</label>
+            <input type="url" id="expCertUrlInput" placeholder="https://example.com/certificate" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Description</label>
+          <textarea id="expDescInput" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+          <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold">Save Experience</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. MESSAGE VIEW MODAL -->
+  <div id="messageModal" class="modal-container fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-lg glass-card p-6 rounded-3xl border border-slate-800">
+      <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-800">
+        <h3 class="text-xl font-bold text-white">Contact Message Details</h3>
+        <button class="close-modal-btn text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div><span class="text-xs text-slate-400 font-bold uppercase">From:</span> <span id="msgDetailName" class="text-white font-bold"></span> (&lt;<span id="msgDetailEmail" class="text-cyan-400"></span>&gt;)</div>
+        <div><span class="text-xs text-slate-400 font-bold uppercase">Phone:</span> <span id="msgDetailPhone" class="text-slate-300"></span></div>
+        <div><span class="text-xs text-slate-400 font-bold uppercase">Subject:</span> <span id="msgDetailSubject" class="text-purple-300 font-semibold"></span></div>
+        <div><span class="text-xs text-slate-400 font-bold uppercase">Date:</span> <span id="msgDetailDate" class="text-slate-400 font-mono text-xs"></span></div>
+
+        <div class="pt-2">
+          <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Message Body:</span>
+          <div id="msgDetailBody" class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-6 border-t border-slate-800">
+        <button type="button" class="close-modal-btn px-5 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CONFIRM DELETE MODAL -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-sm glass-card p-6 rounded-3xl border border-rose-500/30 text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center text-xl mx-auto mb-4">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-2">Confirm Deletion</h3>
+      <p id="confirmDeleteMessage" class="text-sm text-slate-300 mb-6">Are you sure you want to delete this record?</p>
+      
+      <div class="flex justify-center space-x-3">
+        <button id="cancelDeleteBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Cancel</button>
+        <button id="confirmDeleteBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

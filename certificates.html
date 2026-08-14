@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates | RAJA S K</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <nav class="fixed top-0 left-0 right-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center font-outfit font-extrabold text-slate-950 text-xl">SK</div>
+          <span class="font-outfit text-lg font-bold text-white">RAJA S K</span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+          <a href="index.html" class="text-slate-300 hover:text-cyan-400">Home</a>
+          <a href="about.html" class="text-slate-300 hover:text-cyan-400">About</a>
+          <a href="skills.html" class="text-slate-300 hover:text-cyan-400">Skills</a>
+          <a href="projects.html" class="text-slate-300 hover:text-cyan-400">Projects</a>
+          <a href="certificates.html" class="text-cyan-400 font-semibold">Certificates</a>
+          <a href="contact.html" class="text-slate-300 hover:text-cyan-400">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-800 text-slate-300"><i class="fas fa-sun text-amber-300"></i></button>
+          <a href="#" class="download-resume-btn px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm">Resume</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-32 pb-20 flex-grow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Certifications & Credentials</h1>
+        <p class="text-slate-400">Verified credentials from accredited learning platforms and technology organizations.</p>
+      </div>
+
+      <div id="certificatesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="skeleton h-64 rounded-2xl"></div>
+        <div class="skeleton h-64 rounded-2xl"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-sm">
+      © 2026 RAJA S K. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
+  <script type="module" src="js/certificates.js"></script>
+</body>
+</html>
