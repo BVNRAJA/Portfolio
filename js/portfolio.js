@@ -9,7 +9,7 @@ export const fallbackData = {
     title: "BE CSE Student | Web Developer | Java Developer",
     bio: "Passionate Computer Science student focused on building modern web applications and practical software solutions.",
     about: "I am a Computer Science and Engineering student passionate about web development, Java programming and building practical software applications.",
-    profileImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+    profileImage: "731723104034.jpeg",
     email: "rajask.dev@gmail.com",
     phone: "+91 98765 43210",
     location: "Tamil Nadu, India",
